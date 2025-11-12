@@ -1,0 +1,28 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}{{ course.course_name }} | Student Portal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ course.course_name }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Course Code:</strong> {{ course.course_code }}</p>
+            <p><strong>Credits:</strong> {{ course.credits }}</p>
+            <p><strong>Course Instructor:</strong> {{ course.instructor }}</p>
+        </div>
+        <div class="card-footer bg-white">
+            <a href="{% url 'course_edit' course.id %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-pencil-fill me-1"></i> Edit
+             </a>
+             <a href="{% url 'course_delete' course.id %}" class="btn btn-danger btn-sm">
+    <i class="bi bi-trash-fill me-1"></i> Delete
+</a>
+
+            <a href="{% url 'course_list' %}" class="btn btn-secondary">Back to Courses</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
